@@ -5,6 +5,12 @@ import v2Router from './routers/v2/index.router';
 
 const app = express();
 
+
+app.use(express.json());
+app.use(express.text());
+app.use(express.urlencoded({extended : true}));
+
+
 app.use('/api/v1' , v1Router); // Registering all the routers and the corresponding
 app.use('/api/v2' ,v2Router);
 

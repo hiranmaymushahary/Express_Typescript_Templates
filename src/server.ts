@@ -1,13 +1,13 @@
 import express from 'express';
+import { serverConfig } from './config';
+import v1Router from './routers/v1/index.router';
+import v2Router from './routers/v2/index.router';
 
 const app = express();
 
-const PORT = 3000;
+app.use('/api/v1' , v1Router); // Registering all the routers and the corresponding
+app.use('/api/v2' ,v2Router);
 
-app.get('/' , (req , res) =>{
-    res.send('Pong')
-})
-
-app.listen(PORT , () => {
-    console.log(`Server is running on the http://localhost:${PORT}`);
+app.listen(serverConfig.PORT , () => {
+    console.log(`Server is running on the http://localhost:${serverConfig.PORT}`); 
 })
